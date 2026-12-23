@@ -98,6 +98,9 @@ section { padding: 70px 0; }
 .gallery-card.hidden { display:none; }
 .gallery-card:hover { transform:translateY(-6px); }
 .gallery-image { position:relative; height:260px; overflow:hidden; background:linear-gradient(145deg,#dce9e1,#f4f7f4); }
+.progress-image { height:260px; }
+.progress-image img { width:100%; height:100%; object-fit:cover; display:block; }
+.gallery-card .gallery-body { min-height:175px; }
 .gallery-image::before { content:''; position:absolute; width:66%; height:48%; left:17%; bottom:17%; background:var(--house,#ece8d9); border:5px solid #fff; box-shadow:0 14px 28px rgba(27,70,49,.18); }
 .gallery-image::after { content:''; position:absolute; width:48%; height:30%; left:26%; bottom:43%; background:#0b5e3b; clip-path:polygon(50% 0,100% 100%,0 100%); filter:drop-shadow(0 5px 4px rgba(0,0,0,.12)); }
 .gallery-door { position:absolute; z-index:2; width:14%; height:25%; left:43%; bottom:17%; background:#8b5a34; border:3px solid white; }
@@ -116,7 +119,8 @@ section { padding: 70px 0; }
 .lightbox { display:none; position:fixed; inset:0; z-index:3000; background:rgba(4,24,15,.92); align-items:center; justify-content:center; padding:24px; }
 .lightbox.open { display:flex; }
 .lightbox-panel { width:min(900px,100%); max-height:90vh; overflow:hidden; border-radius:16px; background:white; }
-.lightbox-preview { height:min(520px,65vh); position:relative; background:linear-gradient(145deg,#dce9e1,#f4f7f4); }
+.lightbox-preview { height:min(520px,65vh); position:relative; background:#111; }
+.lightbox-preview img { width:100%; height:100%; object-fit:contain; display:block; }
 .lightbox-preview .preview-house { position:absolute; width:55%; height:45%; left:22.5%; bottom:18%; background:#ece8d9; border:8px solid white; box-shadow:0 18px 40px rgba(27,70,49,.22); }
 .lightbox-preview .preview-roof { position:absolute; width:42%; height:32%; left:29%; bottom:52%; background:#0b5e3b; clip-path:polygon(50% 0,100% 100%,0 100%); }
 .lightbox-caption { display:flex; justify-content:space-between; align-items:center; gap:20px; padding:18px 22px; }
@@ -163,8 +167,8 @@ footer { background: #0A2E1C; color: #c8d6c8; padding: 60px 0 30px; }
             <div class="logo-box"><img src="wanboi-logo.jpg" alt="Wanboi Construction"></div>
             <div class="logo-text">Wanboi Construction<span>Quality Homes for a Better Tomorrow</span></div>
         </div>
-        <button class="menu-toggle" aria-label="Toggle menu" onclick="document.querySelector('nav').classList.toggle('active')">☰</button>
-        <nav>
+        <button class="menu-toggle" type="button" aria-label="Toggle menu" aria-controls="main-navigation" aria-expanded="false" onclick="toggleMenu(this)">☰</button>
+        <nav id="main-navigation" aria-label="Main navigation">
             <ul>
                 <li><a href="index.html">Home</a></li>
                 <li><a href="about.html">About Us</a></li>
@@ -191,50 +195,70 @@ footer { background: #0A2E1C; color: #c8d6c8; padding: 60px 0 30px; }
 <section>
 <div class="container">
     <div class="section-header">
-        <div class="eyebrow">Project Inspiration</div>
-        <h2>Explore Our House Designs</h2>
-        <p>Browse the range and select a design to view a larger preview.</p>
+        <div class="eyebrow">Building Progress</div>
+        <h2>From Foundations to Finish</h2>
+        <p>Follow a three-bedroom family home as it progresses from site preparation to completion.</p>
     </div>
     <div class="gallery-toolbar" aria-label="Filter gallery">
-        <button class="gallery-filter active" type="button" data-filter="all">All designs</button>
-        <button class="gallery-filter" type="button" data-filter="family">Family homes</button>
-        <button class="gallery-filter" type="button" data-filter="single">Single storey</button>
-        <button class="gallery-filter" type="button" data-filter="special">Special designs</button>
+        <button class="gallery-filter active" type="button" data-filter="all" aria-pressed="true">All stages</button>
+        <button class="gallery-filter" type="button" data-filter="foundation" aria-pressed="false">Foundation</button>
+        <button class="gallery-filter" type="button" data-filter="frame" aria-pressed="false">Framing</button>
+        <button class="gallery-filter" type="button" data-filter="finish" aria-pressed="false">Finishing</button>
     </div>
     <div class="gallery-grid">
-        <article class="gallery-card modern family" data-category="family">
-            <div class="gallery-image"><span class="gallery-door"></span><span class="gallery-window one"></span><span class="gallery-window two"></span></div>
-            <div class="gallery-body"><h3>4-Bedroom Master Ensuite</h3><p>Spacious family living with a private master suite.</p><button class="gallery-view" type="button" data-title="4-Bedroom Master Ensuite" data-link="4-bedroom-master-ensuite.html">View preview →</button></div>
+        <article class="gallery-card" data-category="foundation">
+            <div class="gallery-image progress-image"><img src="gallery-progress/1798023216426.jpg" alt="Day 1 foundations and floor bearers for a three-bedroom house" loading="lazy"></div>
+            <div class="gallery-body"><h3>Day 1 — Foundation Beginnings</h3><p>Site levels are set and the footing posts and floor bearers are positioned for the three-bedroom family home.</p><button class="gallery-view" type="button" data-title="Day 1 — Foundation Beginnings" data-image="gallery-progress/1798023216426.jpg">View larger photo</button></div>
         </article>
-        <article class="gallery-card family" data-category="family single">
-            <div class="gallery-image"><span class="gallery-door"></span><span class="gallery-window one"></span><span class="gallery-window two"></span></div>
-            <div class="gallery-body"><h3>3-Bedroom Family</h3><p>Practical, comfortable spaces for growing families.</p><button class="gallery-view" type="button" data-title="3-Bedroom Family" data-link="3-bedroom-family.html">View preview →</button></div>
+        <article class="gallery-card" data-category="frame foundation">
+            <div class="gallery-image progress-image"><img src="gallery-progress/1798023219768.jpg" alt="Days 2 and 3 timber wall framing under construction" loading="lazy"></div>
+            <div class="gallery-body"><h3>Days 2–3 — Wall and Floor Frame</h3><p>The main timber frame is erected, forming the rooms, openings and supporting structure of the house.</p><button class="gallery-view" type="button" data-title="Days 2–3 — Wall and Floor Frame" data-image="gallery-progress/1798023219768.jpg">View larger photo</button></div>
         </article>
-        <article class="gallery-card starter single" data-category="single">
-            <div class="gallery-image"><span class="gallery-door"></span><span class="gallery-window one"></span><span class="gallery-window two"></span></div>
-            <div class="gallery-body"><h3>2-Bedroom Starter</h3><p>An affordable, efficient home for first-time owners.</p><button class="gallery-view" type="button" data-title="2-Bedroom Starter" data-link="2-bedroom-starter.html">View preview →</button></div>
+        <article class="gallery-card" data-category="frame">
+            <div class="gallery-image progress-image"><img src="gallery-progress/1798023228691.jpg" alt="Days 4 and 5 timber roof frame taking shape" loading="lazy"></div>
+            <div class="gallery-body"><h3>Days 4–5 — Roof Frame Progress</h3><p>Large wall frames and the roof structure begin to join, clearly showing the completed home footprint.</p><button class="gallery-view" type="button" data-title="Days 4–5 — Roof Frame Progress" data-image="gallery-progress/1798023228691.jpg">View larger photo</button></div>
         </article>
-        <article class="gallery-card storey special" data-category="special">
-            <div class="gallery-image"><span class="gallery-door"></span><span class="gallery-window one"></span><span class="gallery-window two"></span></div>
-            <div class="gallery-body"><h3>Double Storey</h3><p>Extra living space while preserving your site footprint.</p><button class="gallery-view" type="button" data-title="Double Storey" data-link="double-storey.html">View preview →</button></div>
+        <article class="gallery-card" data-category="frame">
+            <div class="gallery-image progress-image"><img src="gallery-progress/1798023237997.jpg" alt="Front view of the three-bedroom house roof framing" loading="lazy"></div>
+            <div class="gallery-body"><h3>Days 4–5 — Front Roof Structure</h3><p>The front elevation and roof trusses are assembled, with temporary supports keeping the frame secure.</p><button class="gallery-view" type="button" data-title="Days 4–5 — Front Roof Structure" data-image="gallery-progress/1798023237997.jpg">View larger photo</button></div>
         </article>
-        <article class="gallery-card elevated special" data-category="special">
-            <div class="gallery-image"><span class="gallery-door"></span><span class="gallery-window one"></span><span class="gallery-window two"></span></div>
-            <div class="gallery-body"><h3>High-Set Elevated</h3><p>A durable design suited to slopes and wet conditions.</p><button class="gallery-view" type="button" data-title="High-Set Elevated" data-link="high-set-elevated.html">View preview →</button></div>
+        <article class="gallery-card" data-category="frame">
+            <div class="gallery-image progress-image"><img src="gallery-progress/1798023242250.jpg" alt="Day 6 three-bedroom house with roof and wall frames" loading="lazy"></div>
+            <div class="gallery-body"><h3>Day 6 — Roof and Wall Frame</h3><p>The timber structure is now substantial, with the verandah posts, roof frame and window openings clearly in place.</p><button class="gallery-view" type="button" data-title="Day 6 — Roof and Wall Frame" data-image="gallery-progress/1798023242250.jpg">View larger photo</button></div>
         </article>
-        <article class="gallery-card custom special" data-category="special">
-            <div class="gallery-image"><span class="gallery-door"></span><span class="gallery-window one"></span><span class="gallery-window two"></span></div>
-            <div class="gallery-body"><h3>Custom Design</h3><p>Bring your vision and let us develop it for your site.</p><button class="gallery-view" type="button" data-title="Custom Design" data-link="contact.html">Request a quote →</button></div>
+        <article class="gallery-card" data-category="finish frame">
+            <div class="gallery-image progress-image"><img src="gallery-progress/1798023246714.jpg" alt="Day 7 house exterior with roofing and wall cladding" loading="lazy"></div>
+            <div class="gallery-body"><h3>Day 7 — Exterior Enclosure</h3><p>The roof has been covered and exterior wall cladding begins, bringing the building weather-tight.</p><button class="gallery-view" type="button" data-title="Day 7 — Exterior Enclosure" data-image="gallery-progress/1798023246714.jpg">View larger photo</button></div>
+        </article>
+        <article class="gallery-card" data-category="finish frame">
+            <div class="gallery-image progress-image"><img src="gallery-progress/1798023255430.jpg" alt="Day 7 house with wall cladding and scaffolding" loading="lazy"></div>
+            <div class="gallery-body"><h3>Day 7 — Wall Cladding</h3><p>Wall sheeting continues across the exterior while elevated platforms provide safe access for finishing work.</p><button class="gallery-view" type="button" data-title="Day 7 — Wall Cladding" data-image="gallery-progress/1798023255430.jpg">View larger photo</button></div>
+        </article>
+        <article class="gallery-card" data-category="finish">
+            <div class="gallery-image progress-image"><img src="gallery-progress/1798023277775.jpg" alt="Day 11 house showing verandah and nearly complete exterior" loading="lazy"></div>
+            <div class="gallery-body"><h3>Day 11 — Exterior and Verandah</h3><p>The metal roof, timber verandah and cladding are progressing toward the completed exterior appearance.</p><button class="gallery-view" type="button" data-title="Day 11 — Exterior and Verandah" data-image="gallery-progress/1798023277775.jpg">View larger photo</button></div>
+        </article>
+        <article class="gallery-card" data-category="finish">
+            <div class="gallery-image progress-image"><img src="gallery-progress/1798023281433.jpg" alt="Day 11 house with completed roof and external walls" loading="lazy"></div>
+            <div class="gallery-body"><h3>Day 11 — Roof and External Walls</h3><p>Exterior walls and roof details are nearing completion, creating the final proportions of the home.</p><button class="gallery-view" type="button" data-title="Day 11 — Roof and External Walls" data-image="gallery-progress/1798023281433.jpg">View larger photo</button></div>
+        </article>
+        <article class="gallery-card" data-category="finish">
+            <div class="gallery-image progress-image"><img src="gallery-progress/1798023285636.jpg" alt="Day 11 completed elevated house exterior" loading="lazy"></div>
+            <div class="gallery-body"><h3>Day 11 — Elevated House Exterior</h3><p>The completed exterior form is visible with verandah railings, screen panels and metal roofing installed.</p><button class="gallery-view" type="button" data-title="Day 11 — Elevated House Exterior" data-image="gallery-progress/1798023285636.jpg">View larger photo</button></div>
+        </article>
+        <article class="gallery-card" data-category="finish">
+            <div class="gallery-image progress-image"><img src="gallery-progress/1798023177599.jpg" alt="Completed three-bedroom elevated house with finished external walls" loading="lazy"></div>
+            <div class="gallery-body"><h3>Day 12 — Completed Exterior</h3><p>The finished house is ready for occupation, with enclosed walls, verandah access and a durable PNG roofing profile.</p><button class="gallery-view" type="button" data-title="Day 12 — Completed Exterior" data-image="gallery-progress/1798023177599.jpg">View larger photo</button></div>
         </article>
     </div>
 </div>
 </section>
 
-<div class="lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+<div class="lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-hidden="true">
     <button class="lightbox-close" type="button" aria-label="Close preview">×</button>
     <div class="lightbox-panel">
-        <div class="lightbox-preview"><div class="preview-roof"></div><div class="preview-house"></div></div>
-        <div class="lightbox-caption"><h3 id="lightboxTitle"></h3><a class="btn btn-primary" id="lightboxLink" href="#">View design</a></div>
+        <div class="lightbox-preview"><img id="lightboxImage" src="" alt=""></div>
+        <div class="lightbox-caption"><h3 id="lightboxTitle"></h3><a class="btn btn-primary" href="contact.html">Request a quote</a></div>
     </div>
 </div>
 
@@ -242,8 +266,12 @@ footer { background: #0A2E1C; color: #c8d6c8; padding: 60px 0 30px; }
 const filterButtons = document.querySelectorAll('.gallery-filter');
 const galleryCards = document.querySelectorAll('.gallery-card');
 filterButtons.forEach(button => button.addEventListener('click', () => {
-    filterButtons.forEach(item => item.classList.remove('active'));
+    filterButtons.forEach(item => {
+        item.classList.remove('active');
+        item.setAttribute('aria-pressed', 'false');
+    });
     button.classList.add('active');
+    button.setAttribute('aria-pressed', 'true');
     const filter = button.dataset.filter;
     galleryCards.forEach(card => {
         card.classList.toggle('hidden', filter !== 'all' && !card.dataset.category.split(' ').includes(filter));
@@ -251,17 +279,30 @@ filterButtons.forEach(button => button.addEventListener('click', () => {
 }));
 const lightbox = document.getElementById('galleryLightbox');
 const lightboxTitle = document.getElementById('lightboxTitle');
-const lightboxLink = document.getElementById('lightboxLink');
-document.querySelectorAll('.gallery-view').forEach(button => button.addEventListener('click', () => {
+const lightboxImage = document.getElementById('lightboxImage');
+let lastFocusedElement = null;
+function openLightbox(button) {
+    lastFocusedElement = button;
     lightboxTitle.textContent = button.dataset.title;
-    lightboxLink.href = button.dataset.link;
-    lightboxLink.textContent = button.dataset.link === 'contact.html' ? 'Request a quote' : 'View design';
+    lightboxImage.src = button.dataset.image;
+    lightboxImage.alt = button.closest('.gallery-card').querySelector('img').alt;
     lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
     document.querySelector('.lightbox-close').focus();
+}
+function closeLightbox() {
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastFocusedElement) lastFocusedElement.focus();
+}
+document.querySelectorAll('.gallery-view').forEach(button => button.addEventListener('click', () => {
+    openLightbox(button);
 }));
-document.querySelector('.lightbox-close').addEventListener('click', () => lightbox.classList.remove('open'));
-lightbox.addEventListener('click', event => { if (event.target === lightbox) lightbox.classList.remove('open'); });
-document.addEventListener('keydown', event => { if (event.key === 'Escape') lightbox.classList.remove('open'); });
+document.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
+lightbox.addEventListener('click', event => { if (event.target === lightbox) closeLightbox(); });
+document.addEventListener('keydown', event => { if (event.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox(); });
 </script>
 
 
@@ -320,6 +361,11 @@ document.addEventListener('keydown', event => { if (event.key === 'Escape') ligh
     </div>
 </footer>
 <script>
+    function toggleMenu(button) {
+        const nav = document.getElementById('main-navigation');
+        const isOpen = nav.classList.toggle('active');
+        button.setAttribute('aria-expanded', String(isOpen));
+    }
     document.querySelectorAll('nav a').forEach(link => {
         link.addEventListener('click', () => document.querySelector('nav').classList.remove('active'));
     });
