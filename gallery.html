@@ -30,7 +30,7 @@ header { background: var(--white); box-shadow: 0 2px 15px rgba(0,0,0,0.06); posi
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            border: 2px solid #0B5E3B;
+
             box-shadow: 0 2px 8px rgba(11,94,59,0.15);
         }
         .logo-box img {
@@ -90,6 +90,39 @@ section { padding: 70px 0; }
 .design-card h3 { font-size: 1.2rem; color: var(--primary-dark); margin-bottom: 8px; }
 .design-card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 14px; }
 .price-tag { display: inline-block; background: #e8f5e9; color: var(--primary-dark); font-weight: 700; padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; margin-bottom: 12px; }
+.gallery-toolbar { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-bottom:32px; }
+.gallery-filter { background:white; color:var(--primary-dark); border:1px solid #dce6df; border-radius:999px; padding:10px 18px; font-weight:600; cursor:pointer; transition:all .2s; }
+.gallery-filter:hover, .gallery-filter.active { background:var(--primary); border-color:var(--primary); color:white; }
+.gallery-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.gallery-card { background:white; border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); transition:transform .3s, opacity .3s; }
+.gallery-card.hidden { display:none; }
+.gallery-card:hover { transform:translateY(-6px); }
+.gallery-image { position:relative; height:260px; overflow:hidden; background:linear-gradient(145deg,#dce9e1,#f4f7f4); }
+.gallery-image::before { content:''; position:absolute; width:66%; height:48%; left:17%; bottom:17%; background:var(--house,#ece8d9); border:5px solid #fff; box-shadow:0 14px 28px rgba(27,70,49,.18); }
+.gallery-image::after { content:''; position:absolute; width:48%; height:30%; left:26%; bottom:43%; background:#0b5e3b; clip-path:polygon(50% 0,100% 100%,0 100%); filter:drop-shadow(0 5px 4px rgba(0,0,0,.12)); }
+.gallery-door { position:absolute; z-index:2; width:14%; height:25%; left:43%; bottom:17%; background:#8b5a34; border:3px solid white; }
+.gallery-window { position:absolute; z-index:2; width:13%; height:12%; bottom:36%; background:#9dc6c8; border:3px solid white; }
+.gallery-window.one { left:23%; }.gallery-window.two { right:23%; }
+.gallery-card.modern .gallery-image { --house:#e4e1d8; }.gallery-card.modern .gallery-image::after { background:#1f3b32; }
+.gallery-card.family .gallery-image { --house:#f0ead8; }.gallery-card.family .gallery-image::after { background:#b56a32; }
+.gallery-card.starter .gallery-image { --house:#e9efe8; }.gallery-card.starter .gallery-image::after { background:#5f7d69; }
+.gallery-card.storey .gallery-image { --house:#dde3e8; }.gallery-card.storey .gallery-image::before { height:58%; }.gallery-card.storey .gallery-image::after { height:38%; bottom:51%; }
+.gallery-card.elevated .gallery-image { --house:#eee5d4; }.gallery-card.elevated .gallery-image::before { bottom:27%; }.gallery-card.elevated .gallery-door { bottom:27%; }
+.gallery-card.custom .gallery-image { --house:#edf0e8; }.gallery-card.custom .gallery-image::after { background:#d9a43b; }
+.gallery-body { padding:20px; }
+.gallery-body h3 { color:var(--primary-dark); margin-bottom:6px; }
+.gallery-body p { color:var(--text-muted); margin-bottom:14px; font-size:.95rem; }
+.gallery-view { color:var(--accent); background:none; border:0; padding:0; font-weight:700; cursor:pointer; }
+.lightbox { display:none; position:fixed; inset:0; z-index:3000; background:rgba(4,24,15,.92); align-items:center; justify-content:center; padding:24px; }
+.lightbox.open { display:flex; }
+.lightbox-panel { width:min(900px,100%); max-height:90vh; overflow:hidden; border-radius:16px; background:white; }
+.lightbox-preview { height:min(520px,65vh); position:relative; background:linear-gradient(145deg,#dce9e1,#f4f7f4); }
+.lightbox-preview .preview-house { position:absolute; width:55%; height:45%; left:22.5%; bottom:18%; background:#ece8d9; border:8px solid white; box-shadow:0 18px 40px rgba(27,70,49,.22); }
+.lightbox-preview .preview-roof { position:absolute; width:42%; height:32%; left:29%; bottom:52%; background:#0b5e3b; clip-path:polygon(50% 0,100% 100%,0 100%); }
+.lightbox-caption { display:flex; justify-content:space-between; align-items:center; gap:20px; padding:18px 22px; }
+.lightbox-close { position:absolute; top:18px; right:18px; width:44px; height:44px; border:0; border-radius:50%; background:white; color:var(--primary-dark); font-size:1.6rem; cursor:pointer; }
+@media (max-width:992px){ .gallery-grid{grid-template-columns:repeat(2,1fr);} }
+@media (max-width:768px){ .gallery-grid{grid-template-columns:1fr;} .gallery-image{height:300px;} }
 footer { background: #0A2E1C; color: #c8d6c8; padding: 60px 0 30px; }
 .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
 .footer-brand .logo-text { color: white; }
@@ -158,20 +191,78 @@ footer { background: #0A2E1C; color: #c8d6c8; padding: 60px 0 30px; }
 <section>
 <div class="container">
     <div class="section-header">
-        <div class="eyebrow">Inspiration</div>
-        <h2>Homes & Details</h2>
-        <p>More project photography will be added as builds progress. In the meantime explore our design range.</p>
+        <div class="eyebrow">Project Inspiration</div>
+        <h2>Explore Our House Designs</h2>
+        <p>Browse the range and select a design to view a larger preview.</p>
     </div>
-    <div class="card-grid">
-        <div class="design-card"><div class="img-area">🏡</div><div class="body"><h3>4-Bedroom Master Ensuite</h3><a href="4-bedroom-master-ensuite.html">View design →</a></div></div>
-        <div class="design-card"><div class="img-area">🏠</div><div class="body"><h3>3-Bedroom Family</h3><a href="3-bedroom-family.html">View design →</a></div></div>
-        <div class="design-card"><div class="img-area">🏘️</div><div class="body"><h3>2-Bedroom Starter</h3><a href="2-bedroom-starter.html">View design →</a></div></div>
-        <div class="design-card"><div class="img-area">🏢</div><div class="body"><h3>Double Storey</h3><a href="double-storey.html">View design →</a></div></div>
-        <div class="design-card"><div class="img-area">🌄</div><div class="body"><h3>High-Set Elevated</h3><a href="high-set-elevated.html">View design →</a></div></div>
-        <div class="design-card"><div class="img-area">✨</div><div class="body"><h3>Custom Ideas</h3><a href="contact.html">Talk to us →</a></div></div>
+    <div class="gallery-toolbar" aria-label="Filter gallery">
+        <button class="gallery-filter active" type="button" data-filter="all">All designs</button>
+        <button class="gallery-filter" type="button" data-filter="family">Family homes</button>
+        <button class="gallery-filter" type="button" data-filter="single">Single storey</button>
+        <button class="gallery-filter" type="button" data-filter="special">Special designs</button>
+    </div>
+    <div class="gallery-grid">
+        <article class="gallery-card modern family" data-category="family">
+            <div class="gallery-image"><span class="gallery-door"></span><span class="gallery-window one"></span><span class="gallery-window two"></span></div>
+            <div class="gallery-body"><h3>4-Bedroom Master Ensuite</h3><p>Spacious family living with a private master suite.</p><button class="gallery-view" type="button" data-title="4-Bedroom Master Ensuite" data-link="4-bedroom-master-ensuite.html">View preview →</button></div>
+        </article>
+        <article class="gallery-card family" data-category="family single">
+            <div class="gallery-image"><span class="gallery-door"></span><span class="gallery-window one"></span><span class="gallery-window two"></span></div>
+            <div class="gallery-body"><h3>3-Bedroom Family</h3><p>Practical, comfortable spaces for growing families.</p><button class="gallery-view" type="button" data-title="3-Bedroom Family" data-link="3-bedroom-family.html">View preview →</button></div>
+        </article>
+        <article class="gallery-card starter single" data-category="single">
+            <div class="gallery-image"><span class="gallery-door"></span><span class="gallery-window one"></span><span class="gallery-window two"></span></div>
+            <div class="gallery-body"><h3>2-Bedroom Starter</h3><p>An affordable, efficient home for first-time owners.</p><button class="gallery-view" type="button" data-title="2-Bedroom Starter" data-link="2-bedroom-starter.html">View preview →</button></div>
+        </article>
+        <article class="gallery-card storey special" data-category="special">
+            <div class="gallery-image"><span class="gallery-door"></span><span class="gallery-window one"></span><span class="gallery-window two"></span></div>
+            <div class="gallery-body"><h3>Double Storey</h3><p>Extra living space while preserving your site footprint.</p><button class="gallery-view" type="button" data-title="Double Storey" data-link="double-storey.html">View preview →</button></div>
+        </article>
+        <article class="gallery-card elevated special" data-category="special">
+            <div class="gallery-image"><span class="gallery-door"></span><span class="gallery-window one"></span><span class="gallery-window two"></span></div>
+            <div class="gallery-body"><h3>High-Set Elevated</h3><p>A durable design suited to slopes and wet conditions.</p><button class="gallery-view" type="button" data-title="High-Set Elevated" data-link="high-set-elevated.html">View preview →</button></div>
+        </article>
+        <article class="gallery-card custom special" data-category="special">
+            <div class="gallery-image"><span class="gallery-door"></span><span class="gallery-window one"></span><span class="gallery-window two"></span></div>
+            <div class="gallery-body"><h3>Custom Design</h3><p>Bring your vision and let us develop it for your site.</p><button class="gallery-view" type="button" data-title="Custom Design" data-link="contact.html">Request a quote →</button></div>
+        </article>
     </div>
 </div>
 </section>
+
+<div class="lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <button class="lightbox-close" type="button" aria-label="Close preview">×</button>
+    <div class="lightbox-panel">
+        <div class="lightbox-preview"><div class="preview-roof"></div><div class="preview-house"></div></div>
+        <div class="lightbox-caption"><h3 id="lightboxTitle"></h3><a class="btn btn-primary" id="lightboxLink" href="#">View design</a></div>
+    </div>
+</div>
+
+<script>
+const filterButtons = document.querySelectorAll('.gallery-filter');
+const galleryCards = document.querySelectorAll('.gallery-card');
+filterButtons.forEach(button => button.addEventListener('click', () => {
+    filterButtons.forEach(item => item.classList.remove('active'));
+    button.classList.add('active');
+    const filter = button.dataset.filter;
+    galleryCards.forEach(card => {
+        card.classList.toggle('hidden', filter !== 'all' && !card.dataset.category.split(' ').includes(filter));
+    });
+}));
+const lightbox = document.getElementById('galleryLightbox');
+const lightboxTitle = document.getElementById('lightboxTitle');
+const lightboxLink = document.getElementById('lightboxLink');
+document.querySelectorAll('.gallery-view').forEach(button => button.addEventListener('click', () => {
+    lightboxTitle.textContent = button.dataset.title;
+    lightboxLink.href = button.dataset.link;
+    lightboxLink.textContent = button.dataset.link === 'contact.html' ? 'Request a quote' : 'View design';
+    lightbox.classList.add('open');
+    document.querySelector('.lightbox-close').focus();
+}));
+document.querySelector('.lightbox-close').addEventListener('click', () => lightbox.classList.remove('open'));
+lightbox.addEventListener('click', event => { if (event.target === lightbox) lightbox.classList.remove('open'); });
+document.addEventListener('keydown', event => { if (event.key === 'Escape') lightbox.classList.remove('open'); });
+</script>
 
 
 <footer>
