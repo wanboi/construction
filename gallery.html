@@ -97,21 +97,10 @@ section { padding: 70px 0; }
 .gallery-card { background:white; border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); transition:transform .3s, opacity .3s; }
 .gallery-card.hidden { display:none; }
 .gallery-card:hover { transform:translateY(-6px); }
-.gallery-image { position:relative; height:260px; overflow:hidden; background:linear-gradient(145deg,#dce9e1,#f4f7f4); }
-.progress-image { height:260px; }
-.progress-image img { width:100%; height:100%; object-fit:cover; display:block; }
+.gallery-image { height:260px; overflow:hidden; background:#e8ece9; }
+.gallery-image img { display:block; width:100%; height:100%; object-fit:contain; }
+.progress-image img { width:100%; height:100%; object-fit:cover; }
 .gallery-card .gallery-body { min-height:175px; }
-.gallery-image::before { content:''; position:absolute; width:66%; height:48%; left:17%; bottom:17%; background:var(--house,#ece8d9); border:5px solid #fff; box-shadow:0 14px 28px rgba(27,70,49,.18); }
-.gallery-image::after { content:''; position:absolute; width:48%; height:30%; left:26%; bottom:43%; background:#0b5e3b; clip-path:polygon(50% 0,100% 100%,0 100%); filter:drop-shadow(0 5px 4px rgba(0,0,0,.12)); }
-.gallery-door { position:absolute; z-index:2; width:14%; height:25%; left:43%; bottom:17%; background:#8b5a34; border:3px solid white; }
-.gallery-window { position:absolute; z-index:2; width:13%; height:12%; bottom:36%; background:#9dc6c8; border:3px solid white; }
-.gallery-window.one { left:23%; }.gallery-window.two { right:23%; }
-.gallery-card.modern .gallery-image { --house:#e4e1d8; }.gallery-card.modern .gallery-image::after { background:#1f3b32; }
-.gallery-card.family .gallery-image { --house:#f0ead8; }.gallery-card.family .gallery-image::after { background:#b56a32; }
-.gallery-card.starter .gallery-image { --house:#e9efe8; }.gallery-card.starter .gallery-image::after { background:#5f7d69; }
-.gallery-card.storey .gallery-image { --house:#dde3e8; }.gallery-card.storey .gallery-image::before { height:58%; }.gallery-card.storey .gallery-image::after { height:38%; bottom:51%; }
-.gallery-card.elevated .gallery-image { --house:#eee5d4; }.gallery-card.elevated .gallery-image::before { bottom:27%; }.gallery-card.elevated .gallery-door { bottom:27%; }
-.gallery-card.custom .gallery-image { --house:#edf0e8; }.gallery-card.custom .gallery-image::after { background:#d9a43b; }
 .gallery-body { padding:20px; }
 .gallery-body h3 { color:var(--primary-dark); margin-bottom:6px; }
 .gallery-body p { color:var(--text-muted); margin-bottom:14px; font-size:.95rem; }
@@ -119,10 +108,8 @@ section { padding: 70px 0; }
 .lightbox { display:none; position:fixed; inset:0; z-index:3000; background:rgba(4,24,15,.92); align-items:center; justify-content:center; padding:24px; }
 .lightbox.open { display:flex; }
 .lightbox-panel { width:min(900px,100%); max-height:90vh; overflow:hidden; border-radius:16px; background:white; }
-.lightbox-preview { height:min(520px,65vh); position:relative; background:#111; }
-.lightbox-preview img { width:100%; height:100%; object-fit:contain; display:block; }
-.lightbox-preview .preview-house { position:absolute; width:55%; height:45%; left:22.5%; bottom:18%; background:#ece8d9; border:8px solid white; box-shadow:0 18px 40px rgba(27,70,49,.22); }
-.lightbox-preview .preview-roof { position:absolute; width:42%; height:32%; left:29%; bottom:52%; background:#0b5e3b; clip-path:polygon(50% 0,100% 100%,0 100%); }
+.lightbox-preview { height:min(520px,65vh); background:#e8ece9; }
+.lightbox-preview img { display:block; width:100%; height:100%; object-fit:contain; }
 .lightbox-caption { display:flex; justify-content:space-between; align-items:center; gap:20px; padding:18px 22px; }
 .lightbox-close { position:absolute; top:18px; right:18px; width:44px; height:44px; border:0; border-radius:50%; background:white; color:var(--primary-dark); font-size:1.6rem; cursor:pointer; }
 @media (max-width:992px){ .gallery-grid{grid-template-columns:repeat(2,1fr);} }
@@ -167,8 +154,8 @@ footer { background: #0A2E1C; color: #c8d6c8; padding: 60px 0 30px; }
             <div class="logo-box"><img src="wanboi-logo.jpg" alt="Wanboi Construction"></div>
             <div class="logo-text">Wanboi Construction<span>Quality Homes for a Better Tomorrow</span></div>
         </div>
-        <button class="menu-toggle" type="button" aria-label="Toggle menu" aria-controls="main-navigation" aria-expanded="false" onclick="toggleMenu(this)">☰</button>
-        <nav id="main-navigation" aria-label="Main navigation">
+        <button class="menu-toggle" aria-label="Toggle menu" onclick="document.querySelector('nav').classList.toggle('active')">☰</button>
+        <nav>
             <ul>
                 <li><a href="index.html">Home</a></li>
                 <li><a href="about.html">About Us</a></li>
@@ -195,15 +182,67 @@ footer { background: #0A2E1C; color: #c8d6c8; padding: 60px 0 30px; }
 <section>
 <div class="container">
     <div class="section-header">
+        <div class="eyebrow">Project Inspiration</div>
+        <h2>Explore Our House Designs</h2>
+        <p>Explore Wanboi house designs in these architectural renderings. Select any image for a larger view.</p>
+    </div>
+    <div class="gallery-toolbar" aria-label="Filter gallery">
+        <button class="gallery-filter active" type="button" data-filter="all">All designs</button>
+        <button class="gallery-filter" type="button" data-filter="family">Family homes</button>
+        <button class="gallery-filter" type="button" data-filter="single">Single storey</button>
+        <button class="gallery-filter" type="button" data-filter="special">Special designs</button>
+    </div>
+    <div class="gallery-grid">
+        <article class="gallery-card family special" data-category="family special">
+            <div class="gallery-image"><img src="assets/gallery/asaman-four-bedroom-high-set.jpg" alt="Asaman 001 high-set four-bedroom home with two ground-floor self-contained units" loading="lazy"></div>
+            <div class="gallery-body"><h3>Asaman 001 — Four-Bedroom High-Set</h3><p>High-set residential design with two ground-floor self-contained units.</p><button class="gallery-view" type="button" data-title="Asaman 001 — Four-Bedroom High-Set" data-image="assets/gallery/asaman-four-bedroom-high-set.jpg" data-link="high-set-elevated.html">View image →</button></div>
+        </article>
+        <article class="gallery-card family" data-category="family">
+            <div class="gallery-image"><img src="assets/gallery/four-unit-high-set-home.jpg" alt="High-set four-in-one home with two-bedroom units" loading="lazy"></div>
+            <div class="gallery-body"><h3>High-Set Four-in-One Home</h3><p>Multi-unit high-set design with two-bedroom homes.</p><button class="gallery-view" type="button" data-title="High-Set Four-in-One Home" data-image="assets/gallery/four-unit-high-set-home.jpg" data-link="high-set-elevated.html">View image →</button></div>
+        </article>
+        <article class="gallery-card special" data-category="special">
+            <div class="gallery-image"><img src="assets/gallery/cdc03-elevated-home.jpg" alt="CDC03 elevated home with red roof and raised veranda" loading="lazy"></div>
+            <div class="gallery-body"><h3>CDC03 Elevated Home</h3><p>Raised home design with a wraparound veranda and external stairs.</p><button class="gallery-view" type="button" data-title="CDC03 Elevated Home" data-image="assets/gallery/cdc03-elevated-home.jpg" data-link="high-set-elevated.html">View image →</button></div>
+        </article>
+        <article class="gallery-card family single" data-category="family single">
+            <div class="gallery-image"><img src="assets/gallery/two-bedroom-elevated-home.jpg" alt="Orange two-bedroom elevated home with front stairs" loading="lazy"></div>
+            <div class="gallery-body"><h3>Two-Bedroom Elevated Home</h3><p>Compact two-bedroom layout raised above the ground.</p><button class="gallery-view" type="button" data-title="Two-Bedroom Elevated Home" data-image="assets/gallery/two-bedroom-elevated-home.jpg" data-link="2-bedroom-starter.html">View image →</button></div>
+        </article>
+        <article class="gallery-card family single" data-category="family single">
+            <div class="gallery-image"><img src="assets/gallery/compact-elevated-home.jpg" alt="Compact elevated home with front veranda and short entry stairs" loading="lazy"></div>
+            <div class="gallery-body"><h3>Compact Elevated Home</h3><p>A simple raised home with a covered front veranda.</p><button class="gallery-view" type="button" data-title="Compact Elevated Home" data-image="assets/gallery/compact-elevated-home.jpg" data-link="2-bedroom-starter.html">View image →</button></div>
+        </article>
+        <article class="gallery-card family single" data-category="family single">
+            <div class="gallery-image"><img src="assets/gallery/single-storey-family-home.jpg" alt="Single-storey family home with a covered porch and hipped roof" loading="lazy"></div>
+            <div class="gallery-body"><h3>Single-Storey Family Home</h3><p>One-level family design with a sheltered front porch.</p><button class="gallery-view" type="button" data-title="Single-Storey Family Home" data-image="assets/gallery/single-storey-family-home.jpg" data-link="3-bedroom-family.html">View image →</button></div>
+        </article>
+        <article class="gallery-card special" data-category="special">
+            <div class="gallery-image"><img src="assets/gallery/high-set-stilt-home.jpg" alt="High-set stilt home with a red roof and long exterior staircase" loading="lazy"></div>
+            <div class="gallery-body"><h3>High-Set Stilt Home</h3><p>Elevated layout with an exterior staircase and open ground level.</p><button class="gallery-view" type="button" data-title="High-Set Stilt Home" data-image="assets/gallery/high-set-stilt-home.jpg" data-link="high-set-elevated.html">View image →</button></div>
+        </article>
+        <article class="gallery-card family special" data-category="family special">
+            <div class="gallery-image"><img src="assets/gallery/green-elevated-family-home.jpg" alt="Green elevated family home with external staircase and veranda" loading="lazy"></div>
+            <div class="gallery-body"><h3>Elevated Family Home</h3><p>Raised family home with a generous veranda and stair access.</p><button class="gallery-view" type="button" data-title="Elevated Family Home" data-image="assets/gallery/green-elevated-family-home.jpg" data-link="high-set-elevated.html">View image →</button></div>
+        </article>
+        <article class="gallery-card family special" data-category="family special">
+            <div class="gallery-image"><img src="assets/gallery/two-storey-family-home.jpg" alt="Wide two-storey family home with upper-level veranda and multiple rooms" loading="lazy"></div>
+            <div class="gallery-body"><h3>Two-Storey Family Home</h3><p>Wide two-level design with verandas and multiple bedrooms.</p><button class="gallery-view" type="button" data-title="Two-Storey Family Home" data-image="assets/gallery/two-storey-family-home.jpg" data-link="double-storey.html">View image →</button></div>
+        </article>
+        <article class="gallery-card special" data-category="special">
+            <div class="gallery-image"><img src="assets/gallery/cdc03-blue-elevated-home.jpg" alt="Blue CDC03 elevated home with red roof and raised veranda" loading="lazy"></div>
+            <div class="gallery-body"><h3>CDC03 Blue Elevated Home</h3><p>Raised CDC03 design featuring a veranda and access stairs.</p><button class="gallery-view" type="button" data-title="CDC03 Blue Elevated Home" data-image="assets/gallery/cdc03-blue-elevated-home.jpg" data-link="high-set-elevated.html">View image →</button></div>
+        </article>
+    </div>
+</div>
+</section>
+
+<section class="bg-light">
+<div class="container">
+    <div class="section-header">
         <div class="eyebrow">Building Progress</div>
         <h2>From Foundations to Finish</h2>
         <p>Follow a three-bedroom family home as it progresses from site preparation to completion.</p>
-    </div>
-    <div class="gallery-toolbar" aria-label="Filter gallery">
-        <button class="gallery-filter active" type="button" data-filter="all" aria-pressed="true">All stages</button>
-        <button class="gallery-filter" type="button" data-filter="foundation" aria-pressed="false">Foundation</button>
-        <button class="gallery-filter" type="button" data-filter="frame" aria-pressed="false">Framing</button>
-        <button class="gallery-filter" type="button" data-filter="finish" aria-pressed="false">Finishing</button>
     </div>
     <div class="gallery-grid">
         <article class="gallery-card" data-category="foundation">
@@ -216,7 +255,7 @@ footer { background: #0A2E1C; color: #c8d6c8; padding: 60px 0 30px; }
         </article>
         <article class="gallery-card" data-category="frame">
             <div class="gallery-image progress-image"><img src="gallery-progress/1798023228691.jpg" alt="Days 4 and 5 timber roof frame taking shape" loading="lazy"></div>
-            <div class="gallery-body"><h3>Days 4–5 — Roof Frame Progress</h3><p>Large wall frames and the roof structure begin to join, clearly showing the completed home footprint.</p><button class="gallery-view" type="button" data-title="Days 4–5 — Roof Frame Progress" data-image="gallery-progress/1798023228691.jpg">View larger photo</button></div>
+            <div class="gallery-body"><h3>Days 4–5 — Roof Frame Progress</h3><p>The wall frames and roof structure begin to join, clearly showing the completed home footprint.</p><button class="gallery-view" type="button" data-title="Days 4–5 — Roof Frame Progress" data-image="gallery-progress/1798023228691.jpg">View larger photo</button></div>
         </article>
         <article class="gallery-card" data-category="frame">
             <div class="gallery-image progress-image"><img src="gallery-progress/1798023237997.jpg" alt="Front view of the three-bedroom house roof framing" loading="lazy"></div>
@@ -224,11 +263,11 @@ footer { background: #0A2E1C; color: #c8d6c8; padding: 60px 0 30px; }
         </article>
         <article class="gallery-card" data-category="frame">
             <div class="gallery-image progress-image"><img src="gallery-progress/1798023242250.jpg" alt="Day 6 three-bedroom house with roof and wall frames" loading="lazy"></div>
-            <div class="gallery-body"><h3>Day 6 — Roof and Wall Frame</h3><p>The timber structure is now substantial, with the verandah posts, roof frame and window openings clearly in place.</p><button class="gallery-view" type="button" data-title="Day 6 — Roof and Wall Frame" data-image="gallery-progress/1798023242250.jpg">View larger photo</button></div>
+            <div class="gallery-body"><h3>Day 6 — Roof and Wall Frame</h3><p>The timber structure is substantial, with verandah posts, roof frame and window openings clearly in place.</p><button class="gallery-view" type="button" data-title="Day 6 — Roof and Wall Frame" data-image="gallery-progress/1798023242250.jpg">View larger photo</button></div>
         </article>
         <article class="gallery-card" data-category="finish frame">
             <div class="gallery-image progress-image"><img src="gallery-progress/1798023246714.jpg" alt="Day 7 house exterior with roofing and wall cladding" loading="lazy"></div>
-            <div class="gallery-body"><h3>Day 7 — Exterior Enclosure</h3><p>The roof has been covered and exterior wall cladding begins, bringing the building weather-tight.</p><button class="gallery-view" type="button" data-title="Day 7 — Exterior Enclosure" data-image="gallery-progress/1798023246714.jpg">View larger photo</button></div>
+            <div class="gallery-body"><h3>Day 7 — Exterior Enclosure</h3><p>The roof is covered and exterior wall cladding begins, bringing the building weather-tight.</p><button class="gallery-view" type="button" data-title="Day 7 — Exterior Enclosure" data-image="gallery-progress/1798023246714.jpg">View larger photo</button></div>
         </article>
         <article class="gallery-card" data-category="finish frame">
             <div class="gallery-image progress-image"><img src="gallery-progress/1798023255430.jpg" alt="Day 7 house with wall cladding and scaffolding" loading="lazy"></div>
@@ -248,17 +287,17 @@ footer { background: #0A2E1C; color: #c8d6c8; padding: 60px 0 30px; }
         </article>
         <article class="gallery-card" data-category="finish">
             <div class="gallery-image progress-image"><img src="gallery-progress/1798023177599.jpg" alt="Completed three-bedroom elevated house with finished external walls" loading="lazy"></div>
-            <div class="gallery-body"><h3>Day 12 — Completed Exterior</h3><p>The finished house is ready for occupation, with enclosed walls, verandah access and a durable PNG roofing profile.</p><button class="gallery-view" type="button" data-title="Day 12 — Completed Exterior" data-image="gallery-progress/1798023177599.jpg">View larger photo</button></div>
+            <div class="gallery-body"><h3>Day 12 — Completed Exterior</h3><p>The finished house is ready for occupation, with enclosed walls, verandah access and durable roofing.</p><button class="gallery-view" type="button" data-title="Day 12 — Completed Exterior" data-image="gallery-progress/1798023177599.jpg">View larger photo</button></div>
         </article>
     </div>
 </div>
 </section>
 
-<div class="lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-hidden="true">
+<div class="lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
     <button class="lightbox-close" type="button" aria-label="Close preview">×</button>
     <div class="lightbox-panel">
         <div class="lightbox-preview"><img id="lightboxImage" src="" alt=""></div>
-        <div class="lightbox-caption"><h3 id="lightboxTitle"></h3><a class="btn btn-primary" href="contact.html">Request a quote</a></div>
+        <div class="lightbox-caption"><h3 id="lightboxTitle"></h3><a class="btn btn-primary" id="lightboxLink" href="#">View design</a></div>
     </div>
 </div>
 
@@ -266,12 +305,8 @@ footer { background: #0A2E1C; color: #c8d6c8; padding: 60px 0 30px; }
 const filterButtons = document.querySelectorAll('.gallery-filter');
 const galleryCards = document.querySelectorAll('.gallery-card');
 filterButtons.forEach(button => button.addEventListener('click', () => {
-    filterButtons.forEach(item => {
-        item.classList.remove('active');
-        item.setAttribute('aria-pressed', 'false');
-    });
+    filterButtons.forEach(item => item.classList.remove('active'));
     button.classList.add('active');
-    button.setAttribute('aria-pressed', 'true');
     const filter = button.dataset.filter;
     galleryCards.forEach(card => {
         card.classList.toggle('hidden', filter !== 'all' && !card.dataset.category.split(' ').includes(filter));
@@ -279,30 +314,20 @@ filterButtons.forEach(button => button.addEventListener('click', () => {
 }));
 const lightbox = document.getElementById('galleryLightbox');
 const lightboxTitle = document.getElementById('lightboxTitle');
+const lightboxLink = document.getElementById('lightboxLink');
 const lightboxImage = document.getElementById('lightboxImage');
-let lastFocusedElement = null;
-function openLightbox(button) {
-    lastFocusedElement = button;
+document.querySelectorAll('.gallery-view').forEach(button => button.addEventListener('click', () => {
     lightboxTitle.textContent = button.dataset.title;
     lightboxImage.src = button.dataset.image;
     lightboxImage.alt = button.closest('.gallery-card').querySelector('img').alt;
+    lightboxLink.href = button.dataset.link || 'contact.html';
+    lightboxLink.textContent = button.dataset.link ? 'View design' : 'Request a quote';
     lightbox.classList.add('open');
-    lightbox.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
     document.querySelector('.lightbox-close').focus();
-}
-function closeLightbox() {
-    lightbox.classList.remove('open');
-    lightbox.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-    if (lastFocusedElement) lastFocusedElement.focus();
-}
-document.querySelectorAll('.gallery-view').forEach(button => button.addEventListener('click', () => {
-    openLightbox(button);
 }));
-document.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
-lightbox.addEventListener('click', event => { if (event.target === lightbox) closeLightbox(); });
-document.addEventListener('keydown', event => { if (event.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox(); });
+document.querySelector('.lightbox-close').addEventListener('click', () => lightbox.classList.remove('open'));
+lightbox.addEventListener('click', event => { if (event.target === lightbox) lightbox.classList.remove('open'); });
+document.addEventListener('keydown', event => { if (event.key === 'Escape') lightbox.classList.remove('open'); });
 </script>
 
 
@@ -361,11 +386,6 @@ document.addEventListener('keydown', event => { if (event.key === 'Escape' && li
     </div>
 </footer>
 <script>
-    function toggleMenu(button) {
-        const nav = document.getElementById('main-navigation');
-        const isOpen = nav.classList.toggle('active');
-        button.setAttribute('aria-expanded', String(isOpen));
-    }
     document.querySelectorAll('nav a').forEach(link => {
         link.addEventListener('click', () => document.querySelector('nav').classList.remove('active'));
     });
