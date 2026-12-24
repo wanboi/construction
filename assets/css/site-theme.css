@@ -1,0 +1,10 @@
+body .hero,
+body .page-hero {
+    background-color: var(--primary-dark);
+    background-image:
+        linear-gradient(105deg, rgba(4, 55, 33, 0.93) 0%, rgba(8, 68, 43, 0.76) 48%, rgba(8, 68, 43, 0.14) 100%),
+        url("../gallery/homepage-house-background.jpg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
